@@ -2,132 +2,96 @@ import React from 'react';
 import Link from 'next/link';
 import PixelBlast from '@/components/PixelBlast';
 import Marquee from '@/components/layout/Marquee';
-import { ArrowRight, Cpu, Network, Lock } from 'lucide-react';
+import { ArrowRight, Bot, Zap, Shield, ChevronRight } from 'lucide-react';
 import { TokenIcon } from '@web3icons/react/dynamic';
 
 export default function LandingPage() {
   const chains = [
-    'eth',
-    'sol',
-    'arb',
-    'bnb',
-    'cro',
-    'matic',
-    'btc',
-    'op',
-    'avax',
-    'near',
-    'metis',
+    'eth', 'sol', 'arb', 'bnb', 'cro',
+    'matic', 'btc', 'op', 'avax', 'near', 'metis',
   ];
 
   return (
-    <div className="relative w-full min-h-screen bg-midnight text-white overflow-hidden font-mono selection:bg-poly selection:text-white flex flex-col items-center justify-center">
-      {/* Background Layer */}
+    <div className="relative w-full min-h-screen bg-midnight text-white overflow-hidden font-sans selection:bg-poly selection:text-white flex flex-col">
+      {/* Background - kept subtle as requested */}
       <div className="absolute inset-0 z-0">
         <PixelBlast
           variant="square"
           pixelSize={1}
           color="#acb1ff"
-          edgeFade={0.6}
-          patternScale={1.4}
-          patternDensity={1}
-          speed={3}
-          pixelSizeJitter={0.5}
+          edgeFade={0.3}
+          patternScale={0.8}
+          patternDensity={1.2}
+          speed={2}
+          pixelSizeJitter={0.3}
           enableRipples={true}
-          rippleSpeed={0.2}
+          rippleSpeed={0.15}
           rippleThickness={0.05}
         />
       </div>
 
-      {/* Main Content */}
-      <main className="relative z-10 text-center px-4 max-w-4xl mx-auto space-y-10 w-full flex flex-col items-center mt-48">
-        {/* Brand/Logo */}
-        <div className="space-y-6">
-          <div className="space-y-2">
-            <h1 className="text-6xl md:text-9xl font-bold tracking-tighter text-white">
-              Cell OS
+      <main className="relative z-10 w-full flex-grow flex flex-col items-center pt-32 pb-20 px-4 md:px-6">
+        
+        {/* HERO SECTION */}
+        <div className="max-w-5xl mx-auto w-full text-center space-y-8 mb-24">
+          
+          {/* Eyebrow Badge */}
+          <div className="flex justify-center">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-xs md:text-sm font-medium text-gray-300">
+              <span className="flex h-2 w-2 rounded-full bg-[#acb1ff] animate-pulse"></span>
+              Powered by ElizaOS + LI.FI Infrastructure
+            </div>
+          </div>
+
+          {/* Headlines */}
+          <div className="space-y-6">
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white leading-[1.1]">
+              Autonomous AI Trading <br className="hidden md:block"/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">
+                for Polymarket
+              </span>
             </h1>
-            <p className="text-lg text-gray-400 tracking-wide font-light">
-              RAG Polymarket AI Agent + LI.FI Infra. Trusted by 100k+ users.
+            <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto font-light leading-relaxed">
+              Leverage RAG-powered agents to execute precise, non-custodial trades across 60+ chains. The terminal for the next generation of prediction markets.
             </p>
+          </div>
+
+          {/* CTA Group */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            <Link
+              href="/dashboard"
+              className="group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 min-w-[180px] bg-white text-midnight font-bold rounded-lg hover:bg-[#acb1ff] hover:text-midnight transition-colors duration-200"
+            >
+              Launch Terminal
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+            <Link
+              href="/whitepaper"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 min-w-[180px] bg-white/5 border border-white/10 text-white font-medium rounded-lg hover:bg-white/10 transition-colors backdrop-blur-sm"
+            >
+              Read Whitepaper
+            </Link>
           </div>
         </div>
 
-        {/* Feature Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-500 w-full">
-          <a
-            href="https://docs.elizaos.ai/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-col items-center gap-3 p-3 border border-white/5 bg-white/5 hover:bg-white/20 hover-flash backdrop-blur-sm transition-all duration-300 group cursor-pointer"
-          >
-            <Cpu className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
-            <span className="tracking-widest group-hover:text-white transition-colors">./ELIZA_OS AI</span>
-          </a>
-          <a
-            href="https://docs.adj.news/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-col items-center gap-3 p-3 border border-white/5 bg-white/5 hover:bg-white/20 hover-flash backdrop-blur-sm transition-all duration-300 group cursor-pointer"
-          >
-            <Network className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
-            <span className="tracking-widest group-hover:text-white transition-colors">./ADJ.News Driven</span>
-          </a>
-          <a
-            href="https://docs.safe.global/home/what-is-safe"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-col items-center gap-3 p-3 border border-white/5 bg-white/5 hover:bg-white/20 hover-flash backdrop-blur-sm transition-all duration-300 group cursor-pointer"
-          >
-            <Lock className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
-            <span className="tracking-widest group-hover:text-white transition-colors">./SAFE_Vault</span>
-          </a>
-        </div>
-
-        {/* Primary CTA */}
-        <div className="pt-12">
-          <Link
-            href="/dashboard"
-            className="group relative inline-flex items-center gap-3 px-20 py-4 bg-white text-midnight font-bold hover:bg-[#4F46E5] hover:text-white hover-flash text-lg transition-colors duration-300"
-          >
-            ./Dashboard
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-          </Link>
-        </div>
-
-        {/* Additional Buttons */}
-        <div className="flex space-x-4">
-          <Link
-            href="/community"
-            className="group relative inline-flex items-center gap-3 px-8 py-4 bg-white/5 backdrop-blur-md border border-white/10 text-white font-medium hover:bg-white/20 hover-flash text-base transition-all duration-300"
-          >
-            ./Community
-          </Link>
-          <Link
-            href="/whitepaper"
-            className="group relative inline-flex items-center gap-3 px-8 py-4 bg-white/5 backdrop-blur-md border border-white/10 text-white font-medium hover:bg-white/20 hover-flash text-base transition-all duration-300"
-          >
-            ./Whitepaper
-          </Link>
-        </div>
-
-        {/* Marquee Section */}
-        <div className="mt-20 w-full max-w-screen-xl mx-auto px-4">
-          <p className="text-center text-gray-400 mb-6 text-sm tracking-widest uppercase">
-            Polymarket AI Accessible from 60+ Chains
+        {/* SOCIAL PROOF SECTION */}
+        <div className="w-full max-w-7xl mx-auto mb-32 space-y-8">
+          <p className="text-center text-sm font-medium text-gray-500 tracking-widest uppercase">
+            Trusted Execution Across 60+ Networks
           </p>
-          <div className="w-full relative">
-            <Marquee
+          
+          <div className="w-full relative py-8 border-y border-white/5 bg-white/[0.02] backdrop-blur-sm">
+             <Marquee
               fade={true}
               pauseOnHover={true}
-              className="py-4"
-              speed={30}
+              className="py-2"
+              speed={40}
             >
               {chains.map((symbol) => (
-                <div key={symbol} className="mx-6 flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-500 opacity-50 hover:opacity-100 hover:scale-110">
+                <div key={symbol} className="mx-8 flex items-center justify-center opacity-40 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
                   <TokenIcon
                     symbol={symbol}
-                    size={64}
+                    size={48}
                     variant="branded"
                     className="flex-shrink-0"
                   />
@@ -136,8 +100,73 @@ export default function LandingPage() {
             </Marquee>
           </div>
         </div>
+
+        {/* FEATURE GRID */}
+        <div className="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          {/* Feature 1 */}
+          <div className="group p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition-all duration-300 backdrop-blur-md flex flex-col h-full">
+            <div className="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center mb-6 border border-white/10 group-hover:bg-white/10 transition-colors">
+              <Bot className="w-6 h-6 text-[#acb1ff]" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-3">AI-Native Execution</h3>
+            <p className="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">
+              Built on ElizaOS, our agents utilize RAG pipelines to analyze market sentiment and execute trades with sub-second latency.
+            </p>
+            <div className="flex items-center text-xs font-medium text-gray-500 uppercase tracking-wider gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+              Active
+            </div>
+          </div>
+
+          {/* Feature 2 */}
+          <div className="group p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition-all duration-300 backdrop-blur-md flex flex-col h-full">
+            <div className="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center mb-6 border border-white/10 group-hover:bg-white/10 transition-colors">
+              <Zap className="w-6 h-6 text-[#acb1ff]" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-3">Instant Settlement</h3>
+            <p className="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">
+              Powered by LI.FI's advanced aggregation stack for the best rates and fastest routes across all major L1s and L2s.
+            </p>
+             <div className="flex items-center text-xs font-medium text-gray-500 uppercase tracking-wider gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+              Active
+            </div>
+          </div>
+
+          {/* Feature 3 */}
+          <div className="group p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition-all duration-300 backdrop-blur-md flex flex-col h-full">
+            <div className="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center mb-6 border border-white/10 group-hover:bg-white/10 transition-colors">
+              <Shield className="w-6 h-6 text-[#acb1ff]" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-3">Non-Custodial Vaults</h3>
+            <p className="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">
+              Your assets never leave your control. Integrated with Safe Protocol for multisig security and programmable permissions.
+            </p>
+             <div className="flex items-center text-xs font-medium text-gray-500 uppercase tracking-wider gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+              Audited
+            </div>
+          </div>
+          
+        </div>
+
       </main>
+
+      {/* FOOTER */}
+      <footer className="w-full border-t border-white/5 bg-black/20 backdrop-blur-xl py-8 mt-auto z-10">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-gray-500 text-sm">
+            © 2024 Cell OS. All rights reserved.
+          </p>
+          <div className="flex items-center gap-6 text-sm font-medium text-gray-400">
+             <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+             <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+             <Link href="https://twitter.com" target="_blank" className="hover:text-white transition-colors">Twitter</Link>
+             <Link href="https://github.com" target="_blank" className="hover:text-white transition-colors">GitHub</Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
-

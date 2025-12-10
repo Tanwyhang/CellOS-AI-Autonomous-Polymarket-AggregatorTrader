@@ -3,6 +3,8 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { AICoreProvider } from "../context/AICoreContext";
+import { Web3Providers } from "@/components/providers/Web3Providers";
+import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "Cell OS | Cobalt Matrix Terminal",
@@ -19,9 +21,12 @@ export default function RootLayout({
       <body
         className="antialiased bg-midnight text-foreground font-mono"
       >
-        <AICoreProvider>
-          {children}
-        </AICoreProvider>
+        <Web3Providers>
+          <AICoreProvider>
+            <Navbar />
+            {children}
+          </AICoreProvider>
+        </Web3Providers>
       </body>
     </html>
   );

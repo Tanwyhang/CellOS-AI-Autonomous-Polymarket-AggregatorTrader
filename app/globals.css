@@ -129,3 +129,8 @@
 @utility hover-flash {
   @apply transition-all duration-700 ease-out hover:duration-100;
 }
+
+.mask-fade-sides {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
